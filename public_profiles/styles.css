@@ -1,0 +1,123 @@
+/* .container {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+#profileContainer {
+  display: flex;
+  align-items: center;
+} */
+body {
+  background-color: #000;
+  background-image: linear-gradient(to bottom, #000000, #202020);
+}
+
+/* Rest of the CSS code remains the same */
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: "Orbitron", Arial, sans-serif;
+  color: #00ff00;
+  background-color: #000;
+  background-image: linear-gradient(to bottom, #000000, #202020);
+}
+
+/* Rest of the CSS code remains the same */
+
+#profileContainer {
+  display: flex;
+  align-items: center;
+}
+
+/* Rest of the CSS code remains the same */
+
+
+/* Rest of the CSS code remains the same */
+
+
+#profilePicture {
+  width: 200px;
+  height: 200px;
+  background-color: #f2f2f2;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  margin-right: 20px;
+  border-radius: 50%;
+}
+
+#profileDetails {
+  flex-grow: 1;
+}
+
+h1 {
+  font-size: 32px;
+  margin: 0;
+  text-transform: capitalize;
+}
+
+.profileSection {
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-size: 18px;
+  margin: 0;
+}
+
+p {
+  margin: 10px 0;
+}
+
+#favoriteColor {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  margin-top: 5px;
+}
+#website a {
+  color: #00ff00;
+  text-decoration: none;
+  border-bottom: 1px solid #00ff00;
+  transition: border-bottom 0.3s ease-in-out;
+}
+
+#website a:hover {
+  border-bottom: 2px solid #00ff00;
+}
+
+
+@media screen and (max-width:600px){
+  #profilePicture {
+    /* display: flex; */
+    position: absolute;
+    top: .5rem;
+    right: -1rem;
+    margin-bottom: 1%;
+  }
+  #profileDetails {
+    flex-grow: 1;
+    margin-top: 200px;
+  }
+
+  #aboutMeHeading-{
+    position: absolute;
+    left: 1vh;
+    top: 10vh;
+  }
+  #locationHeading{
+    position: absolute;
+    left: 1vh;
+    top: 12rem;
+  }
+  #location{
+    position: absolute;
+    left: 1vh;
+    top: 13rem;
+  }
+
+}

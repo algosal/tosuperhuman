@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./complaint.css">
+    <title>Complaint</title>
+    
+</head>
+<body>
+    <div class="container">
+        <h1>TSH Complaint</h1>
+        <form id="complaintForm">
+            <input type="text" id="complaintType" name="complaintType" placeholder="Complaint Type">
+            <input type="text" id="complainantName" name="complainantName" placeholder="Your Name">
+            <input type="email" id="complainantEmail" name="complainantEmail" placeholder="Your Email">
+            <input type="email" id="confirmComplainantEmail" name="confirmComplainantEmail" placeholder="Confirm Email">
+            <textarea id="complaintDetails" name="complaintDetails" placeholder="Complaint Details"></textarea>
+            <button type="submit">Submit Complaint</button>
+        </form>
+    </div>
+
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+    <script src="./complaint.js"></script>
+    
+</body>
+</html>

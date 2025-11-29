@@ -1,0 +1,73 @@
+/* Common styles for report cards */
+body{
+    background-color: black;
+    display: flex;
+        flex-direction:row;
+        justify-content:space-around;
+        align-items: center;
+        padding: 2rem;
+}
+
+.report-card {
+    display: inline-block;
+    border-radius: 50%;
+    box-shadow: 2px 3px .5rem white;
+    width: 34vh;
+    /* box-shadow: inset 0 0 5rem brown, inset -1.5rem -1rem 1rem rgba(255, 255, 255, 0.8); */
+    transition: 2s;
+    color: white;
+    margin: 1rem;
+}
+
+/* Colorful styles for report cards */
+.report-refined {
+    height: 34vh;
+    border-radius: 50%;
+    box-shadow: inset 0 0 5rem blue, inset -1.5rem -1rem 1rem rgba(255, 255, 255, 0.8);
+    transition: 2s;
+    background-color: black;
+    opacity: 1;
+}
+.report-refined:hover{
+    transform: rotate(-43deg);
+    opacity: .8;
+}
+.report-card:hover{
+    box-shadow:  0 0 1rem white, inset 2rem 5rem 5rem wheat;
+    /* color: blue; */
+}
+
+.report-card:hover .date-purchased {
+        color: orange;
+    opacity: 1;
+}
+
+.report-refined:hover .report-id, .report-refined:hover .date-purchased {
+    color: orange;
+    opacity: 1;
+}
+.report-id {
+    font-size: 1rem;
+    font-weight: bold;
+    color: blue;
+    visibility: hidden;
+}
+
+.report-name {
+    position: absolute;
+    font-size: 1rem;
+    text-align: center;
+    margin-top: -10rem;
+    margin-left: 2rem;
+
+}
+
+.date-purchased {
+    position: absolute;
+    font-size: .75rem;
+    text-align: center;
+    margin-top: -4rem;
+    margin-left: 2.5rem;
+    opacity: .1;
+    transition: opacity 1.5s ease;
+}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" type="text/css" href="form.css">
+    <title>Vision Funding Application</title>
+</head>
+<body>
+  <div class="container">
+    <div class="heading-div">
+      <h1>Vision Funding Application</h1>
+    </div>
+    <div class="scrollable-content">
+    <form id="application-form" action="#" method="POST" enctype="multipart/form-data">
+      <label for="name">Entrepreneur's Name:</label>
+      <input type="text" id="name" name="name" required>
+
+      <!-- Add other fields here -->
+
+   
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="phone">Phone Number:</label>
+      <input type="tel" id="phone" name="phone" required>
+
+      <label for="vision">Vision:</label>
+      <textarea id="vision" name="vision" required></textarea>
+
+      <label for="goals">Goals:</label>
+      <textarea id="goals" name="goals" required></textarea>
+
+      <label for="target-market">Target Market:</label>
+      <input type="text" id="target-market" name="target-market" required>
+
+      <label for="competitive-advantage">Competitive Advantage:</label>
+      <textarea id="competitive-advantage" name="competitive-advantage" required></textarea>
+
+      <label for="funding-amount">Requested Funding Amount:</label>
+      <input type="number" id="funding-amount" name="funding-amount" required>
+
+      <label for="uploaded-documents">Uploaded Documents:</label>
+      <input type="file" id="uploaded-documents" name="uploaded-documents[]" multiple>
+
+      <label for="website">Website:</label>
+      <input type="url" id="website" name="website">
+
+      <label for="youtube-link">YouTube Video Advertisement Link:</label>
+      <input type="url" id="youtube-link" name="youtube-link">
+
+      <label for="social-media-link">Social Media Link:</label>
+      <input type="url" id="social-media-link" name="social-media-link">
+
+      <label for="value-proposition">Value Proposition:</label>
+      <textarea id="value-proposition" name="value-proposition" required></textarea>
+
+      <label for="ran-reports">Did you run at least 5 reports before making this vision public?</label>
+      <select id="ran-reports" name="ran-reports" required>
+        <option value="">Select</option>
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+      </select>
+
+      <label for="current-income">Current Income:</label>
+      <input type="number" id="current-income" name="current-income" required>
+
+      <label for="expected-income">Expected Income from Business per Month:</label>
+      <input type="number" id="expected-income" name="expected-income" required>
+
+      <p>Note: Owners of the vision who expect funding must be members and have run at least two reports. One of the two reports must not be the owner themselves.</p>
+
+
+  <div class="form-actions">
+      <button type="submit">Submit Application</button>
+    </div>
+  </form>
+   
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+<script src="form.js"></script>
+</body>
+</html>
+

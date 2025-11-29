@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Reset</title>
+    <link rel="stylesheet" href="./password.css">
+    <link rel="stylesheet" href="../wait/wait.css">
+</head>
+<body>
+    <h1>Password Reset</h1>
+    <form id="password-reset-form">
+        <label for="email">Email:</label>
+        <input type="email" id="email" required>
+        <button type="submit">Reset Password</button>
+    </form>
+
+    <dialog id="wait-circle" class="wait-circle"></dialog>
+
+    <script>
+        document.getElementById("password-reset-form").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            wait_start();
+            
+            // Get the email entered by the user
+            var email = document.getElementById("email").value;
+            
+            // Create a JSON object with the email value
+            var data = {
+                "email": email
+            };
+            
+            // Make an AJAX request to the server
+            var xhr = new XMLHttpRequest();
+            xhr.open("PUT", "https://d86i6v9k6d.execute-api.us-east-1.amazonaws.com/v1/password", true);
+            xhr.setRequestHeader("Content-Type", "application/json");
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState === 4 && xhr.status === 200) {
+                    // Password reset request was successful
+                    var response = JSON.parse(xhr.responseText);
+                    wait_end();
+                    alert("Password reset link has been sent to your email.");
+                    window.location.href ="https://tosuperhuman.com/brain/login/index.html"
+                } else if (xhr.readyState === 4 && xhr.status !== 200) {
+                    // Password reset request failed
+                    alert("Password reset request failed. Please try again later.");
+                    wait_end()
+                }
+            };
+            xhr.send(JSON.stringify(data));
+        });
+    </script>
+    <script src="../wait/wait.js"></script>
+</body>
+</html>

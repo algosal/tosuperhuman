@@ -1,0 +1,169 @@
+
+.lnav{
+    position: absolute;
+    left: -1vh;
+    top: 5vh;
+    width: 10vh;
+    height: 80%;
+    transition: 1s;
+    z-index: 1;
+    border-radius: 0 1vh 1vh 0;
+    background-color: wheat;
+    /* background-color: #f9f6f2; */
+    /* background-image: url(../../assets/old_paper.jpg); */
+    /* background-repeat: repeat; */
+}
+.lnav:hover{
+    left: 0;
+    border-radius: 0 1vh 50% 0;
+    transform: rotate(10deg) translateX(-35%);
+    width: 25vh;
+}
+
+.lnav > button{
+    margin: 1vh;
+    margin-left: -2vh;
+    display: block;
+    width: 100%;
+    height: 2.5rem;
+    background-color: transparent;
+    border: 2px solid white;
+    border-radius: 1vh 1vh 1vh 1vh;
+    transition: 1s;
+}
+.lnav > button:hover{
+    color: white;
+    background-color: navy;
+    margin-left: 0vh;
+}
+
+
+
+
+.rnav{
+     position: absolute;
+    right: -7vh;
+    top: 10vh;
+    width: 15vh;
+    /*background-color: white;
+    background-color: #f9f6f2;
+    background-image: url(../../assets/bricks.jpg);
+    background-repeat: repeat;
+    transition: 1s; */
+}
+.rnav:hover{
+    /* right: 0; */
+}
+
+.rnav > button{
+    margin: 1vh;
+    margin-left: -2vh;
+    display: block;
+    width: 125%;
+    height: 2.5rem;
+    background-color: transparent;
+    border: 2px solid red;
+    color: white;
+    border-radius: 1vh 1vh 1vh 1vh;
+    transition: 1s;
+}
+.rnav > button:hover{
+    color: black;
+    background-color: red;
+    color: white;
+    margin-left: -5vh;
+}
+
+
+
+
+
+
+
+
+
+
+.bnav{
+    position: absolute;
+    bottom: -5vh;
+    height: 10vh;
+    margin-left:10%;
+    transform: translate(0%,0);
+    width: 50%;
+    background-color: orange;
+    /* background-color: #f9f6f2;
+    background-image: url(../../assets/ironpern.jpg);
+    background-repeat: repeat; */
+    transition: 1s;
+    text-align: center;
+    border-radius: 1vh 1vh 0 0;
+}
+.bnav:hover{
+    bottom: -3vh;
+    border-radius: 50% 50% 0 0;
+}
+
+.bnav > button{
+    margin: 1vh;
+    margin-left: -2vh;
+    display: inline;
+    color: white;
+    height: 2.5rem;
+    margin: 1vh;
+    background-color: transparent;
+    border: 2px solid blue;
+    border-radius: 1vh 1vh 1vh 1vh;
+    transition: 1s;
+}
+.bnav > button:hover{
+    color: black;
+    background-color: white;
+}
+
+
+
+.logout{
+    position: absolute;
+    bottom: 1vh;
+    left: 1vh;
+    background-color: red;
+    color: white;
+    border-radius: 1vh;
+    text-align: center;
+    /* margin: 2vh; */
+    padding: 1vh;
+    padding-top: 1.5vh;
+    height: 1.5rem;
+    width: 5rem;
+  }
+  .logout:hover{
+    color: black;
+    background-color: brown;
+  }
+
+
+
+  @media screen and (max-width: 768px) {
+    /* CSS rules for screens with a maximum width of 768 pixels */
+    /* Add your styles for smaller screens here */
+    #Ask-Help{
+        position: absolute;
+        top: -10vh;
+        right: -10vh;
+        color: red;    
+        border-color: red;
+    }
+    #Ask-Help:hover{
+        color: white;
+     background-color: red;
+    }
+    .bnav{
+        width: 25%;
+        margin-left: 25%;
+    }
+    .bnav:hover{        
+    bottom: -5vh;
+    border-radius:0;
+    }
+  }
+  

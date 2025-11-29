@@ -1,0 +1,145 @@
+/* styles.css */
+body{
+  display: flex;
+  background-color: black;
+  justify-content: center;
+}
+.container {
+  display: flex;
+  margin-top: 3%;
+  justify-content:center;
+  align-items: center;
+    height: 95vh;
+
+  width: 97%;
+}
+#main-heading{
+  position: absolute;
+  margin-left: 55%;
+  color: rgba(0, 0, 0, 0.329);
+  font-size: 2.5rem;
+}
+.vision-details {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 80%;
+  max-width: 800px;
+  margin: 0 auto;
+  background-color: black;
+  border-radius: 8px;
+  box-shadow: 0 0 250px white;
+  padding: 20px;
+  /* box-shadow: inset 0 0 10px black; */
+  box-shadow: 0 0 100px white;
+}
+.content {
+  /* position: absolute; */
+  padding: 20px;
+  background-color: white;
+  width: 50%;
+  height: 80%;
+  margin: 2vh;
+  box-shadow: inset 0 0 10px black;
+}
+
+#name {
+  color: brown;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+#value-proposition{
+  width: 100%;
+  height: 43vh;
+  font-size: 1.2em;
+  border: none;
+  resize: none;
+}
+#value-proposition:active{
+  border: none;
+}
+.image-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#vision-image {
+  width: 100%;
+  height: auto;
+  max-width: 300px;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.my-button{
+  /* position: absolute; */
+  background-color: transparent;
+  color: blue;
+  border-radius: 1vh;
+  border: 2px solid blue;
+  padding: .25rem;
+  font-size: 1rem;
+}
+.my-button:hover{
+  background-color: blue;
+  color: white;
+}
+
+
+
+.good, .complaint{
+  font-size: 2rem;
+  margin: 1rem;
+  opacity: .8;
+}
+.good:hover, .complain:hover{
+  opacity: 1;
+}
+
+/* Additional styles for responsiveness */
+
+@media (max-width: 600px) {
+  .vision-details {
+    flex-direction: column;
+    padding: 10px;
+    height: 98%;
+    width: 90%;
+  }
+
+  .content {
+    padding: 10px;
+    text-align: center;
+    min-width: 90%;
+    margin: .0rem;
+    height: 45vh;
+    margin-bottom: 1rem;
+  }
+
+  #vision-image {
+    max-width: 300px;
+    max-height: 300px;
+    box-shadow: 0 10px 20px white;
+  }
+ #main-heading{
+    top: 30%;
+    transform: translate(-40%,0%);
+    transition: 1s;
+    opacity: .3;
+    width: 70%;
+  }
+  #value-proposition{
+    width: 100%;
+    height: 34vh;
+    font-size: 1.2em;
+    border: none;
+    resize: none;
+  }
+  .reactions{
+    display: flex;
+    flex-direction: row;
+  }
+}

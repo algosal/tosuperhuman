@@ -1,0 +1,46 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: black;
+  }
+
+  .container {
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 2vh;
+    background-color: wheat;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+  }
+
+  h1 {
+    text-align: center;
+    color: #333;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  textarea {
+    width: 90%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    resize: vertical;
+  }
+
+  button {
+    width: 90%;
+    padding: 10px;
+    background-color: transparent;
+    color: blue;
+    border: 2px solid blue;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background-color: blue;
+    color: wheat;
+    border: 2px solid blue;
+  }

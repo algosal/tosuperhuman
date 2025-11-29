@@ -1,0 +1,135 @@
+body {
+  background-color: black;
+}
+
+.container {
+  max-width: 800px;
+  margin: 7% auto;
+  padding: 10vh;
+  background-color: #f9f9f9;
+  background-image: linear-gradient(45deg, navy, white);
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+  text-align: center;
+  color: #333;
+}
+
+form {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+}
+
+.column {
+  flex-basis: 45%;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  color: #333;
+}
+
+.form-help {
+  color: white;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+input[type="color"],
+select {
+  height: 2.3rem;
+  width: 105%;
+}
+
+button {
+  position: absolute;
+  bottom: -5vh;
+  right: -1vh;
+  padding: 10px 20px;
+  background-color: #333;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #555;
+}
+
+.registration-div {
+  /* position: absolute; */
+  bottom: 0;
+  left: 0;
+  width: 80%;
+  color: white;
+}
+
+.registration-p {
+  display: flex;
+  align-items: left;
+}
+
+.registration-p input[type="checkbox"] {
+  margin-right: 5px;
+}
+
+#acceptance-text {
+  color: red; /* Default color */
+}
+
+.terms-and-conditions-link {
+  color: white;
+}
+
+.terms-and-conditions-link:active {
+  color: grey;
+}
+
+/* Media Queries for Responsive Design */
+
+@media (max-width: 768px) {
+  .container {
+    padding: 5vh;
+  }
+
+  form {
+    flex-direction: column;
+  }
+
+  .column {
+    flex-basis: 100%;
+    margin-bottom: 20px;
+  }
+
+  button {
+    position: static;
+    margin-top: 20px;
+  }
+
+  .registration-div {
+    width: 100%;
+  }
+}
+
+@media (max-width: 280px) {
+  .container {
+    padding: 3vh;
+  }
+}

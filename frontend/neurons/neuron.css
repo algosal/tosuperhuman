@@ -1,0 +1,171 @@
+body{
+    background-color: black;
+    padding: 0;
+    margin: 7% 15%;
+    color: #888;
+    overflow: hidden;
+}
+.diffused-background {
+  position: absolute;
+  color: white;
+  /* background: linear-gradient(to bottom, rgba(255, 255, 255, 0.5), rgba(0, 0, 255, 0.5)); */
+  height: 80vh;
+  width: 70%;
+  -webkit-box-shadow: inset 33px 29px 50vh  rgba(25,4,110,1);
+  -moz-box-shadow: inset 23px 29px 132px 35px rgba(25, 4, 110, 0.321);
+  box-shadow: inset 200px 30% 20% 20% rgba(25, 4, 110, 0.571);
+  z-index: -1;
+  opacity: .8;
+  border-radius: 25vh;
+  /* margin: 0; */
+  /* transition: 2s; */
+  animation-name: diffused-background-animation;
+  animation-fill-mode: forwards;
+  animation-duration: 10s;
+  /* animation: name duration timing-function delay iteration-count direction fill-mode; */
+  animation-iteration-count: infinite;
+}
+/* .diffused-background:hover{
+  -webkit-box-shadow: inset 33px 29px 50vh  rgb(117, 108, 150);
+} */
+
+@keyframes diffused-background-animation{
+  from {
+    -webkit-box-shadow: inset 33px 29px 50vh  rgba(25,4,110,1);
+  }
+  50%{
+    -webkit-box-shadow: inset 33px 29px 50vh  rgb(117, 108, 150);
+  }
+  to{
+    -webkit-box-shadow: inset 33px 29px 50vh  rgba(25,4,110,1);
+  }
+}
+
+
+.modal {
+    position: absolute;
+    /* visibility: hidden; */
+    display: hidden;
+    margin-top: 2vh;
+    z-index: 2;   
+    width: 40vw;
+    height: 70%;
+    background-color: navy;
+    color:coral;
+    border: none;
+    padding: 1vh;
+  }
+
+  .modal-content {
+    background-color: wheat;
+    color: navy;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    margin: 5vh auto;
+    padding: 1.5vh;
+    border: 1px solid #888;
+    width: 30vw;
+    height: 50vh;
+    opacity: 1;
+    z-index: 3;
+  }
+
+  .close{
+    font-size: 1.5rem;
+    color: red;
+  }
+  .dialog-heading{
+    text-align: center;
+  }
+
+  .neuron{
+    position: absolute;
+    width: 10vh;
+    height: 10vh;
+    opacity: .5;
+    top: 0vh;
+    left: 0vh;
+  }
+  .good-neuron{
+    background-image: url("../assets/good.svg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    }
+  
+  .bad-neuron{
+    background-image: url("../assets/bad.svg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+
+  .range-slider {
+    -webkit-appearance: none;
+    width: 90%;
+    height: 8px;
+    background: #d3d3d3;
+    outline: none;
+    opacity: 1;
+    -webkit-transition: .2s;
+    transition: opacity .2s;
+    margin: 2vh;
+  }
+  
+  .range-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    background: blue;
+    cursor: pointer;
+    border-radius: 50%;
+  }
+  
+  .range-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    background: blue;
+    cursor: pointer;
+    border-radius: 50%;
+  }
+  .valence{
+    position: absolute;
+    left: 1vh;
+    bottom: 1vh;
+    vertical-align: middle;
+  }
+  #neuron_title{
+    width: 90%;
+    height: 1.5rem;
+    border-radius: .5vh;
+    padding: 1vh;
+  }
+  #neuron_description{
+    width: 90%;
+    height: 25vh;
+    margin-top: 2vh;
+    border-radius: .5vh;
+    padding: 1vh;
+  }
+  #create_button{
+    position: absolute;
+    right: 1vh;
+    width: 25%;
+    height: 1.5rem;
+    margin: 1vh;
+    background-color: white;
+    color: black;
+    border: 2px solid black;
+    font-weight: bold;
+    
+  }
+  .negative{
+    color: white;
+    padding: .5vh;
+    height: 1.5rem;
+    /* background-color: rgba(255, 0, 0, 0.5); */
+    font-family: 'Courier New', Courier, monospace
+  }
+
+ 

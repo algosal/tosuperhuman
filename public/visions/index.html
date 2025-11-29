@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Visiosn</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1 id="main-heading">Please Wait</h1>
+  <div class="container">
+        <div class="vision-details">
+          <div class="content">
+            <div id="name">Please Wait</div>
+            <textarea id="value-proposition" readonly>Please Wait. We are bringing the information for you.</textarea>
+            <button class="my-button" onclick="window.open('https://tosuperhuman.com')">Create Your Vision</button>
+            <button id="profile-button" class="my-button">Profile</button>
+          </div>
+          <div class="image-wrapper">
+            <img id="vision-image" src="" alt="Vision Image">
+          </div>
+          <div id="reactions" class="reactions">
+            <div id="good" class="good">😄</div>
+            <div id="complaint" class="complaint">😡</div>
+            <!-- <div class="flag">🚩</div> -->
+          </div>
+        </div>
+      </div>      
+     
+      <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+      <script src="../../utils/visits.js"></script>
+      <script>
+           // Retrieve the UUID from the search parameters
+           const urlParams = new URLSearchParams(window.location.search);
+        let uuid = urlParams.get('uuid');
+      </script>
+      <script>
+        visits(uuid);
+        </script>  
+      <script src="./script.js"></script>
+    
+</body>
+</html>

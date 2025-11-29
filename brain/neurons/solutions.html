@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Create Neuron Object</title>
+  <link rel="stylesheet" href="./neuron.css">
+  <link rel="stylesheet" href="./display.css">
+  <link rel="stylesheet" href="./navigations.css">
+  <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+
+</head>
+<body>
+  <div class="diffused-background"></div>
+
+
+
+    <div class="rlnav">
+      <button id="Rationale">My Solution</button>
+      <button id="Idea">Custom Search</button>
+      <button id="Decision">AI Solution</button>
+      <button id="Fact">Public Solutions</button>
+      <button id="Memory">Tailored Solution</button>
+      <button id="Mastery">Mastery</button>
+    </div>
+
+    <div id="neuronContainer"></div>
+
+
+    <div class="logout" onclick="clearAuthToken();">logout</div>
+
+
+
+  <dialog id="neuronModal" class="modal">
+    <div class="dialog-heading"><h2 id="dialog-heading">My Neuron</h2></div>
+    <div class="neuron good-neuron" id="neuron"></div>
+    <div class="modal-content">
+
+        <div>
+            <span class="close">&times;</span>
+        </div>
+
+      <form id="neuronForm">
+        <label for="neuron_title" hidden>Neuron Title:</label>
+        <input type="text" id="neuron_title" placeholder="purpose" required><br>
+
+      
+      
+       
+        <label for="neuron_description" hidden>Neuron Description:</label>
+        <textarea id="neuron_description" placeholder="describe how did you feel" required></textarea><br>
+
+        <label for="intensity_factors" hidden>Intensity Factors:</label>
+        <input type="text" id="intensity_factors" hidden><br>
+
+        
+        <div>
+            <label for="total_intensity" >Intensity:</label>
+            <input type="range" id="total_intensity" class="range-slider" min="0" max="100" required><br>
+        </div>
+
+        <div class="valence">
+            <label for="neuron_feeling_negative" class="" hidden>Feeling Negative?:</label>
+            <span class="negative">Negative?<input type="checkbox" id="neuron_feeling_negative" class=""></span>
+        </div>
+
+
+        <button id="create_button" type="submit">Create</button>
+
+        <div id="emotion-open" class="emotion-e-button">add <i>e</i></div>
+        <label for="neuron_type" hidden>Emotion:</label>
+        <input type="text" id="neuron_type" hidden>
+    
+
+        <label for="neuron_type_abb" hidden>Neuron Type Abbreviation:</label>
+        <input type="text" id="neuron_type_abb" hidden><br>
+
+        <label for="neuron_owner" hidden>Neuron Owner:</label>
+        <input type="text" id="neuron_owner" hidden><br>
+
+        <label for="neuron_uuid" hidden>Neuron UUID:</label>
+        <input type="text" id="neuron_uuid" hidden><br>
+
+        <label for="nucleus_owner" hidden>Nucleus Owner:</label>
+        <input type="text" id="nucleus_owner" hidden><br>
+
+        <label for="nucleus_uuid" hidden>Nucleus UUID:</label>
+        <input type="text" id="nucleus_uuid" hidden><br>
+
+      </form>
+    </div>
+  </dialog>
+
+
+
+  <dialog id="emotionContainer" class="emotion-container">
+    <div>
+        <label><input type="checkbox" name="emotion" value="fear"><span>😨 Fear</span></label><br>
+        <label><input type="checkbox" name="emotion" value="anger"><span>😡 Anger</span></label><br>
+        <label><input type="checkbox" name="emotion" value="lust"><span>😈 Lust</span></label><br>
+        <label><input type="checkbox" name="emotion" value="love"><span>❤️ Love</span></label><br>
+        <label><input type="checkbox" name="emotion" value="greed"><span>💰 Greed</span></label><br>
+        <label><input type="checkbox" name="emotion" value="pride"><span>🦚 Pride</span></label><br>
+        <label><input type="checkbox" name="emotion" value="envy"><span>😒 Envy</span></label><br>
+      </div>
+    <button class="emotion-button" onclick="closeEmotionModal();">Enter Emotions</button>
+  </dialog>
+  
+
+
+  <script src="./elements.js"></script>
+  <script src="./neuron.js"></script>
+  <script src="./myfunctions.js"></script>
+  <script src="../../service/tokens.js"></script>
+  <script src="./neuronopacity.js"></script>
+  <script src="./neurondisplay.js"></script>
+  <script src="./neuronvalence.js"></script>
+  <script src="./eventListeners.js"></script>
+  <script src="./neuron_modal.js"></script>
+
+  <script>
+      
+      let emotionContainer = document.getElementById('emotionContainer');
+      let emotionOpen = document.getElementById('emotion-open');
+      emotionOpen.addEventListener('click', showEmotionalModal)
+      function showEmotionalModal(){  
+          emotionContainer.showModal(); 
+        }
+        
+        
+        function closeEmotionModal(){
+            let selectedEmotions = [];
+            let neuronTypeAbb = document.getElementById("neuron_type_abb");
+
+          let checkboxes = document.getElementsByName('emotion');
+            emotionContainer.close();
+        checkboxes.forEach(function(checkbox) {
+  if (checkbox.checked) {
+    selectedEmotions.push(checkbox.value);
+    checkbox.checked = false;
+  }
+});
+    neuronTypeAbb.value = selectedEmotions; 
+    console.log(selectedEmotions);
+    selectedEmotions = [];
+
+    }
+  </script>
+</body>
+  </html>

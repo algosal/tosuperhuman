@@ -1,0 +1,42 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Abundant Company Profile</title>
+      <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+      <div class="container">
+        <h1>Abundant Company Profile</h1>
+        <form id="updateForm">
+          <label for="email">Email:</label>
+          <input type="text" id="email" name="email" disabled>
+      
+          <label for="credits">Credits:</label>
+          <input type="text" id="credits" name="credits">
+      
+          <label for="membership">Membership:</label>
+          <input type="text" id="membership" name="membership">
+      
+          <label for="expiryDate">Membership Expiry Date:</label>
+          <input type="text" id="expiryDate" name="expiryDate">
+      
+          <label for="profileVisibility">Profile Visibility:</label>
+          <input type="text" id="profileVisibility" name="profileVisibility">
+      
+          <label for="status">Profile Status:</label>
+          <input type="text" id="status" name="status">
+      
+          <button type="submit">Update</button>
+        </form>
+      </div>
+      <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+      <script>
+          let email_to_be_used = prompt("Please enter the email to be checked");
+//        let email_to_be_used = "pfc.salman@gmail.com"
+      </script>
+      <script src="script.js"></script>
+    </body>
+    </html>
+    

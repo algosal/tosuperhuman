@@ -1,0 +1,171 @@
+body {
+    background-color: black;
+    color: red;
+    padding: 1vh 5vh 1vh 5vh;
+}
+
+.product-card {
+    transition: transform 0.3s;
+    background-color: blanchedalmond;
+    color: black;
+    box-shadow: 0 4px 6px rgba(255, 255, 255, 0.4);
+    transition: 1s;
+    height: 100%;
+}
+.product-card:hover {
+    transform: scale(1.025);
+    background-color: wheat;
+    box-shadow: 5px 8px 12px rgba(255,255,255, 0.5);
+}
+
+/* Selector for the card image */
+.card-img-top {
+    /* Styles for the card image */
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 0% 0% 20% 0%;
+    object-position: top;
+  }
+  
+.card-text{
+    margin: .5vh;
+}
+
+ul{
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+}
+.list-group-item{
+    color: black;
+    margin-bottom: 2px;
+    border-bottom: 5px solid black;
+    width: 100%;
+    border-radius: 1vh;
+}
+.list-group-item:hover{
+    background-color: black;
+    color: white;
+}
+#credits{
+    width: 100%;
+    height: 2.5rem;
+    border-radius: 1vh;
+    text-align: center;
+}
+
+
+.payment {
+    width: 30%;
+    height: 60%;
+    padding: 20px;
+    background-color: black;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    text-align: center;
+    position: fixed;
+    color: white;
+    z-index: 1;
+    opacity: 1;
+    transition: opacity 0.3s ease-in-out;
+  }
+
+  
+
+  
+  h1 {
+    font-size: 24px;
+    /* color: #333333; */
+    margin: 0;
+  }
+  
+  h2 {
+    font-size: 18px;
+  }
+  
+  .total-div {
+    margin-top: 1rem;
+    font-size: 2.4rem;
+    color: #ff6600;
+  }
+  
+ #close-payment-dialog-btn, #close-dialog-btn {
+    position: absolute;
+    top: 0rem;
+    right: 1rem;
+    margin-top: 1rem;
+    padding: .75rem;
+    background-color: #ff6600;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  
+  #close-dialog-btn:hover{
+    color: wheat;
+    background-color: #ff6600b3;
+
+  }
+  
+  @media screen and (max-width: 600px) {
+    .payment {
+      /* CSS styles for the payment div on small screens */
+      /* ... */
+      width: 100%;
+    }
+  }
+  
+
+
+  /** 
+  this is for the help components only
+  */
+
+  /* Styles for the select dropdown */
+select {
+  appearance: none; /* Remove default styling */
+  padding: 10px; /* Add padding for better visibility and spacing */
+  font-size: 16px; /* Adjust font size */
+  border: 1px solid #ccc; /* Add border */
+  border-radius: 4px; /* Add border radius */
+  background-color: #fff; /* Set background color */
+  color: #333; /* Set text color */
+  width: 200px; /* Adjust width as needed */
+  /* text-align: center; */
+}
+
+/* Style the dropdown arrow */
+select::after {
+  content: '\25BC'; /* Unicode character for downward arrow */
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  pointer-events: none; /* Disable click events on the arrow */
+  color: #666; /* Set arrow color */
+}
+
+/* Style the select dropdown when hovered */
+select:hover {
+  border-color: #999; /* Change border color on hover */
+}
+
+/* Style the select dropdown when focused */
+select:focus {
+  outline: none; /* Remove default focus outline */
+  border-color: #666; /* Change border color when focused */
+}
+
+/* Style the select dropdown options */
+select option {
+  background-color: #fff; /* Set background color of each option */
+  color: #333; /* Set text color of each option */
+}
+
+/* Style the select dropdown options when hovered */
+select option:hover {
+  background-color: #f2f2f2; /* Change background color of option on hover */
+}

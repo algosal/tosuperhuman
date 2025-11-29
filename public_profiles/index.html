@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Public Profile Viewer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" type="text/css" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div id="profileContainer">
+      <div id="profilePicture"></div>
+      <div id="profileDetails">
+        <h1 id="screenName"></h1>
+        <div class="profileSection">
+          <h2 id="aboutMeHeading">About Me</h2>
+          <p id="aboutMe"></p>
+        </div>
+        <div class="profileSection">
+          <h2 id="locationHeading">Location</h2>
+          <p id="location"></p>
+        </div>
+        <div class="profileSection">
+          <h2>Website</h2>
+          <p id="website"></p>
+        </div>
+        <div class="profileSection">
+          <h2>Favorite Color</h2>
+          <div id="favoriteColor"></div>
+        </div>
+        <div class="profileSection">
+          <h2>Profile Visibility</h2>
+          <p id="profileVisibility"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+
+  <script src="script.js"></script>
+</body>
+</html>

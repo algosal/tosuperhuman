@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="keywords"
+        content="Manifestation, Empowerment, Conscious Manifestation, An Intentional Creation, Empowerment, Manifestation, Visionary, Transformation, Dreams, Community, Growth, Inspiration, Envision, Collaboration, Self-discovery, Potential, Empowering quests, Personal growth, Inspire, Imagination, Power of Imagination, Power of Creation, Law of Attraction, Mindset, Positive Energy, Abundance, Clarity, Intention, Goal Setting, Belief, Visualization, Motivation, Inner Strength, Self-belief, Gratitude, Success, Empowered Living">
+    <meta name="author" content="Your Name">
+    <meta name="description"
+        content="Welcome to ToSuperHuman - the platform for unleashing your inner power, manifesting your dreams, and joining a community of like-minded visionaries. Explore our empowering quests, discover your potential, and transform your life. Join us on a journey of growth, inspiration, and self-discovery.">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Super Human</title>
+    <link rel="stylesheet" href="tsh.css">
+</head>
+<body>
+    <h2 class="main-heading" onmouseover="values();">Manifestation Board</h2>
+    <div class="container">
+<div class="vision-content">
+    <div class="middle-text">
+        <h1>Conscious Manifestation</h1>
+        <h2 class="sub-heading-one">An Intentional Creation</h2>    
+        <p class="sub-heading">&emsp;<span id="motivation-text">
+            This Motivation Card is for your cell phone that keeps you reminding your Master V0ision
+        </span></p>    
+    </div>
+    <dialog id="tsh-values" class="tsh-values">
+        <span id="tsh-values-span"></span>
+        <button id="values-dialog-button" onclick="values_dialog_close();">x</button>
+    </dialog>
+    <div class="main-buttons-div">
+        <button class="main-buttons register" onclick="window.open('./brain/register/index.html')">Register</button>
+        <button class="main-buttons" onclick="window.open('https://tosuperhuman.com/solutions/index.html')">Solutions</button>
+        <button class="main-buttons" onclick="window.open('./brain/login/index.html')">Login</button>
+    </div>
+</div>
+
+<dialog id="hidden-strength"></dialog>
+
+</div>
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+    <script>
+        function values(){
+        axios.get('https://36qygzgayrsn65vrek5kjz7a4y0zcdlr.lambda-url.us-east-1.on.aws/').then((data)=>{
+            console.log(data.data.value_of_tsh)
+            const tsh_values= document.getElementById('tsh-values');
+            const tsh_values_span = document.getElementById('tsh-values-span');
+            tsh_values_span.innerText = data.data.value_of_tsh;
+            tsh_values.showModal(); 
+        });
+    }
+
+    function values_dialog_close(){
+        const tsh_values= document.getElementById('tsh-values');
+        tsh_values.close();
+    }
+    </script>
+</body>
+</html>

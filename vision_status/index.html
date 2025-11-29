@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Vision Details</title>
+  <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Vision Details</h1>
+    <form id="visionForm">
+      <label for="uuidInput">UUID:</label>
+      <input type="text" id="uuidInput" readonly>
+      <label for="dateInput">Date:</label>
+      <input type="text" id="dateInput" readonly>
+      <label for="ownerInput">Owner:</label>
+      <input type="text" id="ownerInput" readonly>
+      <label for="pictureInput">Picture:</label>
+      <input type="text" id="pictureInput" readonly>
+      <label for="priceInput">Price:</label>
+      <input type="text" id="priceInput" readonly>
+      <label for="statusInput">Status:</label>
+      <select id="statusInput">
+        <option value="public">Public</option>
+        <option value="blocked">Blocked</option>
+      </select>
+      <label for="timestampInput">Timestamp:</label>
+      <input type="text" id="timestampInput" readonly>
+      <label for="typeInput">Type:</label>
+      <input type="text" id="typeInput" readonly>
+      <label for="visionInput">Vision:</label>
+      <textarea id="visionInput" readonly></textarea>
+      <label for="whyInput">Why:</label>
+      <textarea id="whyInput" readonly></textarea>
+      <button type="submit">Change Status</button>
+    </form>
+  </div>
+
+  <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

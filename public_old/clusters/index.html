@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cluster Information</title>
+  <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+  <link rel="stylesheet" type="text/css" href="./styles.css">
+  <link rel="stylesheet" href="./clustermedia.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+  <div class="sidebar">
+    <button id="open-dialog-btn">+</button>
+    <div class="active-conscious-nav-button" id="active_conscious">&#x1F4A1;</div>
+    <div class="subconscious-nav-button" id="subconscious">&#128164;</div>
+    <div class="share" id="share">🔗</div>
+    <div class="share" id="public">🔒</div>
+    <div class="share" id="settings">⚙️</div>
+
+    <div class="logout" onclick="clearAuthToken();">&#128075;</div>
+  </div>
+
+  <div class="content">
+    <dialog id="cluster-dialog" class="cluster-dialog">
+      <form id="cluster-form">
+        <input type="text" id="uuid-input" placeholder="UUID" hidden>
+        <input type="text" id="owner-input" placeholder="Owner" hidden>
+        <input type="number" id="price-input" placeholder="Price" hidden>
+        <input type="text" id="why-input" placeholder="Why this Vision? Describe in One Sentence" maxlength="50" required>
+        <input type="text" id="vision-input" placeholder="Name this Vision in one Word" maxlength="15" required>
+        <div>
+        <label class="accomplishment-date-label" for="date">Intended Accomplishment Date & Picture:</label>
+        <input type="date" id="date-input" required>
+        <input type="file" id="picture-input" accept="image/*" placeholder="Any Picture Associated" >
+      </div>
+      <input type="text" id="type-input" placeholder="Type" hidden>
+        <button type="submit">Enlighten Vision in Active Conscious</button>
+      </form>
+    </dialog>
+
+
+    <dialog id="to-share-dialog" class="offeree-input-div">
+      <h1>Sharing Vision with Friends</h1>
+      <p class="dialog-text">Can your friend write to your vision?</p>
+      <!-- <form id="share-form"> -->
+        <label for="write-yes" class="radio-label">
+          <input type="radio" id="write-yes" name="write-permission" value="rw">
+          Yes
+        </label>
+        <label for="write-no" class="radio-label">
+          <input type="radio" id="write-no" name="write-permission" value="r">
+          No
+        </label>
+        <div>
+          <input type="email" name="email" id="offeree" class="offeree-input" placeholder="Email to share">
+        </div>
+        <button type="submit" id="share-vision-button" class="modal-close-button" value="Share Vision">Share Vision</button>
+        <button type="submit" id="share-vision-cancel-button" class="modal-close-button" value="Share Vision">Cancel</button>
+      <!-- </form> -->
+    </dialog>
+    
+
+    <div id="cluster-info"></div>
+  </div>
+
+
+
+  <script src="./script.js"></script>
+  <script src="./clusters_based_on_types.js"></script>
+  <script src="../../service/tokens.js"></script>
+  <script src="./shared_cluster_class.js"></script>
+  <script src="./fetch_shared_clusters.js"></script>
+</body>
+</html>

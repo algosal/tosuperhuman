@@ -1,0 +1,19 @@
+body{
+    background-color: black;
+    color: wheat;
+}
+
+.side-nav{
+    position: absolute;
+    height: 50vh;
+    width: 20vh;
+    left: -15vh;
+    top: 5vh;
+    background-color: wheat;
+    transition: 2s;
+    color: black;
+    padding: 5vh;
+}
+.side-nav:hover{
+    left: 0;
+}

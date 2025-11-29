@@ -1,0 +1,355 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: black;
+  }
+  
+  .sidebar {
+    position: fixed;
+    background-color: navy;
+    width: 7vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .content {
+    margin-left: 7%;
+    padding: 20px;
+  }
+  
+  #open-dialog-btn {
+    position: absolute;
+    padding: 1vh;
+    top: 1vh;
+    left: 1vh;
+    font-size: 1.5rem;
+    border: none;
+    border-radius: 5px;
+    background-color: white;
+    color: blue;
+    border: 2px solid white;
+    cursor: pointer;
+  }
+  #open-dialog-btn::after{
+    content: "Dedicate a neuron cluster";
+   position: absolute;
+   left: 5vh;
+   top: 1vh;
+    color: transparent;
+  }
+  #open-dialog-btn:hover::after{
+    color: white;
+  }
+  #open-dialog-btn:hover{
+    background-color: wheat;
+  }
+
+
+  /* /////////////////// CLUSTER DIALOG ///////////////// */
+  /* #cluster-dialog {
+    position: fixed;
+    background-color: #f9f9f9;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    max-width: 500px;
+    } */
+
+ .cluster-dialog {
+      position: fixed;
+      background-color: #f9f9f9;
+      border-radius: 5px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+      padding: 20px;
+      min-width: 80%;
+    }
+    
+    .cluster-dialog h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+    
+    .cluster-dialog label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+    
+    .cluster-dialog input[type="text"],
+    .cluster-dialog textarea {
+      width: 90%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 3px;
+    }
+    
+    .cluster-dialog button[type="submit"] {
+      padding: 10px 20px;
+      background-color: #4e8cff;
+      color: #fff;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background-color 0.3s ease-in-out;
+    }
+    
+    .cluster-dialog button[type="submit"]:hover {
+      background-color: #2a69e5;
+    }
+    
+    .cluster-dialog button[type="submit"]:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(78, 140, 255, 0.4);
+    }
+    
+    .cluster-dialog button[type="submit"]:active {
+      transform: translateY(1px);
+    }
+    
+    #cluster-dialog form {
+      display: grid;
+      grid-gap: 10px;
+
+    }
+    
+/* ---------------------------- */
+
+ 
+  #cluster-info {
+    /* position: relative; */
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    justify-content: left;
+    /* display: inline-block; */
+  }
+  
+  .cluster-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 5%;
+    width: 30vh;
+    /* background-color: #2a69e5; */
+    position: relative;
+  }
+  
+  .cluster-picture {
+    width: 25vh;
+    height: 25vh;
+    object-fit: cover;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid orange;
+  }
+  
+  .cluster-content {
+    padding: 10px;
+    text-align: center;
+  }
+  
+  .cluster-type {
+    color: orange;
+  }
+  
+  .delete-button {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    padding: 3px;
+    background-color: transparent;
+    border: none;
+    color: red;
+    font-size: 16px;
+    cursor: pointer;
+    transition: opacity 0.2s ease-in-out;
+  }
+  
+  .delete-button:hover {
+    opacity: 0.7;
+  }
+  
+  .report-button {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    padding: 3px;
+    background-color: transparent;
+    border: none;
+    color: blue;
+    font-size: 16px;
+    cursor: pointer;
+    transition: opacity 0.2s ease-in-out;
+    font-size: 2.0rem;
+  }
+  
+  .report-button:hover {
+    opacity: 0.7;
+  }
+  .subconscious-button, .sendSubconscious-button, .make-public{
+    position: absolute;
+    bottom: 5px;
+    padding: 3px;
+    background-color: transparent;
+    border: none;
+    color: blue;
+    font-size: 16px;
+    cursor: pointer;
+    transition: opacity 0.2s ease-in-out;
+    font-size: 2.0rem;
+  }
+  .make-public{
+    transition: 1s;
+  }
+.make-public:hover{
+  transform: scale(5.5);
+  opacity: 1;
+}
+  .subconscious-button{
+    left: 5px;
+  }
+  .sendSubconscious-button {
+  right: 5px;
+  }
+
+  .subconscious-button:hover, .sendSubconscious-button {
+    opacity: 0.7;
+  }
+
+
+  .cluster-container {
+    /* ...existing styles... */
+    position: relative;
+  }
+  
+  .cluster-picture {
+    /* ...existing styles... */
+    position: relative;
+  }
+  
+  .cluster-content {
+    /* ...existing styles... */
+    background-color: rgba(13, 141, 239, 0.385);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    visibility: hidden;
+    color: white;
+    transition: opacity 0.2s ease-in-out;
+    z-index: 1;
+  }
+  
+  .cluster-container:hover .cluster-content {
+    opacity: 1;
+    visibility: visible;
+  }
+  
+  .cluster-vision,
+  .cluster-type {
+    /* ...existing styles... */
+    margin-top: 10px;
+    color: white;
+  }
+  .accomplishment-date-label{
+    margin: 0;
+    padding: 0;
+  }
+
+  #date-input{
+    height: 1.5rem;
+    font-size: 1rem;
+    width: 50%;
+    margin: 2vh;
+    padding: .5vh;
+  }
+
+  .logout{
+    position: absolute;
+    bottom: 1vh;
+    left: 1vh;
+    background-color: red;
+    color: white;
+    border-radius: 1vh;
+    text-align: center;
+    /* margin: 2vh; */
+    padding: 1vh;
+    padding-top: 1.5vh;
+    /* height: 1.5rem; */
+    /* width: 5rem; */
+  }
+  .logout:hover{
+    color: black;
+    background-color: brown;
+  }
+
+  .subconscious-nav-button,.active-conscious-nav-button,.share{
+    position: relative;
+    
+    display: grid;
+    grid-template-columns: 1fr; /* Single column layout */
+    grid-gap: 10px;
+
+    margin: 1vh;
+    width: 2rem;
+    height: 2.5rem;
+    text-align: center;
+   background-color: black; 
+   font-size: 1.5rem;
+   border: none;
+   border-radius: 5px;
+   color: white;
+   border: 2px solid black;
+   cursor: pointer;
+  }
+
+  .subconscious-nav-button:hover,   .active-conscious-nav-button:hover,.share:hover{
+    background-color: wheat;
+  }
+
+
+.share{
+
+}
+
+
+
+.color-white{
+  color: white;
+}
+.offeree-input-div{
+  background: wheat;
+  color:black;
+  border-radius: 1rem;
+  text-align: center;
+}
+.offeree-input-div > button{
+  width: 45%;
+  height: 2.5rem;
+  border-radius: 1vh;
+  border-color: blue;
+  background-color: transparent;
+  color: blue;
+}
+.offeree-input-div > button:hover{
+  background-color: blue;
+  color: white;
+}
+.offeree-input{
+  height: 2.5rem;
+  width: 90%;
+  border-radius: 1vh;
+  margin: 1vh;
+  text-align: center;
+  font-size: 1.2rem;
+}
+.dialog-text{
+  font-size: large;
+  font-weight: bold;
+  }

@@ -1,0 +1,28 @@
+.ratings {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .ratings input {
+    display: none;
+  }
+  
+  .ratings label {
+    /* font-size: 24px; */
+    color: #ddd;
+    cursor: pointer;
+    font-size: 2rem;
+
+  }
+  
+  .ratings label:before {
+    content: '\2606'; /* Empty star */
+  }
+  
+  .ratings input:checked ~ label:before {
+    content: '\2605'; /* Filled star */
+    color: #fdd835;
+  }
+  

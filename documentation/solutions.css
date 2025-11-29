@@ -1,0 +1,79 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+  background-color: black;
+  color: wheat;
+}
+
+h1 {
+  color: #fff;
+  font-size: 32px;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.product {
+  display: flex;
+  align-items: flex-start;
+  background-color: black;
+  border-radius: 6px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 10px white;
+  transition: .5s;
+}
+
+.product:hover {
+  box-shadow: 0 1px 4px white;
+}
+.side-img{
+  width: 5rem;
+}
+.product .side-emoji {
+  font-size: 5rem;
+  color: orange;
+  margin-right: 20px;
+}
+
+.product-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.product h2 {
+  color: orange;
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.product p {
+  color: blue;
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+@media screen and (max-width: 600px) {
+  .product {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .product .side-emoji {
+    font-size: 10rem;
+    margin-right: 0;
+    margin-bottom: 10px;
+  }
+  .side-img{
+    width: 100%;
+  }
+}
+
+
+#recycle{
+  color: red;
+}
+

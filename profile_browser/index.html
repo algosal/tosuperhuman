@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Public Profile Viewer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron&display=swap" rel="stylesheet">
+  <link rel="stylesheet" type="text/css" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Public Profile Viewer</h1>
+    <form id="emailForm">
+      <label for="email">Enter Email:</label>
+      <input type="email" id="email" name="email" required>
+      <button type="submit">Fetch Profile</button>
+    </form>
+    <div id="profileContainer">
+      <div id="profilePicture"></div>
+      <div id="profileDetails">
+        <h2 id="screenName"></h2>
+        <div class="profileSection">
+          <h3>About Me</h3>
+          <p id="aboutMe"></p>
+        </div>
+        <div class="profileSection">
+          <h3>Location</h3>
+          <p id="location"></p>
+        </div>
+        <div class="profileSection">
+          <h3>Website</h3>
+          <p id="website"></p>
+        </div>
+        <div class="profileSection">
+          <h3>Favorite Color</h3>
+          <div id="favoriteColor"></div>
+        </div>
+        <div class="profileSection">
+          <h3>Profile Visibility</h3>
+          <p id="profileVisibility"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

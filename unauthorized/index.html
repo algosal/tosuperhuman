@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Unauthorized</title>
+  <style>
+    body {
+      background-color: black;
+      font-family: Arial, sans-serif;
+      color: white;
+      text-align: center;
+      padding-top: 100px;
+    }
+    
+    .container {
+      width: 400px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: #222;
+      box-shadow: 0 0 10px white;
+      border-radius: .5rem;
+      border: 2px solid blue;
+    }
+    
+    h1 {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+    
+    p {
+      margin-bottom: 20px;
+    }
+    
+    button {
+      background-color: #333;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 3px;
+      transition: background-color 0.3s ease;
+    }
+    
+    button:hover {
+      background-color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Unauthorized</h1>
+    <p>Access Denied to this page. User is not authorized.</p>
+    <button onclick="redirectToMainWebsite()">Go to Main Website</button>
+  </div>
+
+  <script>
+    function redirectToMainWebsite() {
+      // Modify the URL to your main website's URL
+      window.location.href = 'https://tosuperhuman.com';
+    }
+  </script>
+</body>
+</html>

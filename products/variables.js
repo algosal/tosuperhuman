@@ -1,0 +1,1 @@
+let final_product={};

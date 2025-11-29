@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Make Vision Public</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1 id="m">Make Vision Public</h1>
+  <div class="container">
+    <h2 id="message"><a href="https://tosuperhuman.com" id="copy-link" target="_blank">Copy the Link to your Vision</a><span class="copy-symbol" id="copy-symbol">&#x2398;</span></h2>
+
+    <form id="public-form"  method="POST">
+      <label for="final-name">Final Name of the Vision:</label>
+      <input type="text" id="final-name" name="final-name" placeholder="Final vision Name 25 characters" maxlength="16" required>
+
+      <label for="value-proposition">Value Proposition:</label>
+      <textarea id="value-proposition" name="value-proposition" placeholder="Please write how would this be beneficial to the user, so they can rate you high and purchase your report to contact you." maxlength="250" required></textarea>
+
+      <label for="expected-value">Expected Value of the Vision (in Cash):</label>
+      <input type="number" id="expected-value" name="expected-value" placeholder="0.00" required>
+
+      <label for="related-industry">Related Industry:</label>
+      <select id="related-industry" name="related-industry" required>
+        <option value="">Select an Industry</option>
+      </select>
+            
+      <label id="picture-label" for="picture" class="choose-file-button">Choose Final Vision Picture Required</label>
+      <input type="file" id="picture" name="picture" required accept="image/*">
+      <span id="file-name" class="file-name-label"></span>
+      <div class="preview-image">
+        <img id="preview" src="#" alt="Preview" hidden>
+        <p class="preview-text">&emsp; &emsp;&emsp;&emsp; Preview  of Image Goes Here. </p>
+
+         <p>&emsp; &emsp;&emsp;&emsp; Don't forget to hit the Make Public</p>
+         <p>&emsp; &emsp;&emsp;&emsp; Image is Required Required</p>
+      </div>
+      
+      
+
+      <button type="submit">Make Public</button>
+    </form>
+  </div>
+  
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="script.js"></script>
+  <script src="../utils/change_status.js"></script>
+  <script src="../utils/delete_all_shared_locked.js"></script>
+  <script>
+    // Fetch the industries from the text file
+    fetch('industries.txt')
+      .then(response => response.text())
+      .then(data => {
+        // Split the data into an array of options
+        const options = data.trim().split('\n');
+  
+        // Get the select element
+        const select = document.getElementById('related-industry');
+  
+        // Create an option for each industry and add it to the select element
+        options.forEach(option => {
+          // Remove any leading or trailing whitespace, and the '\r' character
+          option = option.trim().replace('\r', '');
+  
+          const optionElement = document.createElement('option');
+          optionElement.value = option;
+          optionElement.text = option;
+          select.appendChild(optionElement);
+        });
+      })
+      .catch(error => {
+        console.log('Error:', error);
+      });
+  </script>
+  
+  
+</body>
+</html>

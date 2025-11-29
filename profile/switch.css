@@ -1,0 +1,92 @@
+.profile-visibility{
+    position: absolute;
+    top: 12%;
+    left: 78%;
+    font-size: 1.5rem;  
+}
+.switch {
+    display: inline-block;
+    position: absolute;
+    top: 10%;
+    left: 85%;
+    width: 60px;
+    height: 30px;
+  }
+  
+  .switch-label {
+    display: block;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid #ccc;
+    border-radius: 30px;
+  }
+  
+  .switch-inner {
+    display: block;
+    width: 200%;
+    margin-left: -100%;
+    transition: margin 0.3s ease-in 0s;
+  }
+  
+  .switch-inner:before,
+  .switch-inner:after {
+    display: block;
+    float: left;
+    width: 50%;
+    height: 28px;
+    padding: 0;
+    line-height: 28px;
+    font-size: 12px;
+    color: white;
+    font-weight: bold;
+    box-sizing: border-box;
+  }
+  
+  .switch-inner:before {
+    content: "YES";
+    padding-left: 10px;
+    background-color: #34C759;
+  }
+  
+  .switch-inner:after {
+    content: "NO";
+    padding-right: 10px;
+    background-color: #FF3B30;
+    text-align: right;
+  }
+  
+  .switch-switch {
+    display: block;
+    width: 24px;
+    margin: 3px;
+    background: white;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 30px;
+    border-radius: 100%;
+    transition: all 0.3s ease-in 0s;
+  }
+  
+  .switch input[type="checkbox"] {
+    visibility: hidden;
+    position: absolute;
+  }
+  
+  .switch input[type="checkbox"]:checked + .switch-label .switch-inner {
+    margin-left: 0;
+  }
+  
+  .switch input[type="checkbox"]:checked + .switch-label .switch-switch {
+    right: 0;
+  }
+  
+
+  @media (max-width: 1000px) {
+    .profile-visibility{
+      position: absolute;
+      top: 12%;
+      left: 70%;
+      font-size: 1.0rem;  
+  }
+}

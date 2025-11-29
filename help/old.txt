@@ -1,0 +1,51 @@
+
+
+
+
+// // const problem_dialog_open = document.getElementById('problem-dialog-open');
+// // const problem_dialog_input = document.getElementById('problem-dialog-input');
+// // const selected_employee = document.getElementById('selected-employee');
+// // const reserve_button = document.getElementById('reserve-buton');
+
+
+
+
+//  //crdits script
+
+
+//  let problem_analysis ={
+//     stateMachineArn: "arn:aws:states:us-east-1:311653202579:stateMachine:MyStateMachine",
+//     input: JSON.stringify({
+//       "product": "problem-analysis",
+//       "credits-quantity-requested": 1,
+//       "owner": null,
+//       "nonce": "cnon:card-nonce-ok",
+//       "price": "79999",
+//       "name": "sal",
+//       "phone": "1234567891",
+//       "email": "salmanfinancials@gmail.com",
+//       "time": "s",
+//       "manifestor": "s",
+//       "problem": "testing thing here"
+//     })
+//   };
+  
+  
+//   let credits_product =  {
+//       stateMachineArn: "arn:aws:states:us-east-1:311653202579:stateMachine:MyStateMachine",
+//       input: JSON.stringify({
+//           "email": "pfc.salman@gmail.com",
+//           "nonce": "cnon:card-nonce-ok",
+//           "credits-quantity-requested": 50,
+//           "product":"visions"
+//         })
+//     }
+//         let membership_product =  {
+//             stateMachineArn: "arn:aws:states:us-east-1:311653202579:stateMachine:MyStateMachine",
+//             input:JSON.stringify({
+//                 "email": "pfc.salman@gmail.com",
+//                 "nonce": "cnon:card-nonce-ok",
+//                 "credits-quantity-requested": 30,
+//                 "product": "manifestor-30"
+//             })
+//         }

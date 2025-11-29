@@ -1,0 +1,59 @@
+body {
+    background-color: black;
+    display: flex;
+    flex-direction: column;
+    justify-content: top;
+    align-items:center;
+    height: 90vh;
+    margin: 1vh;
+  }
+  
+  .dialog {
+    background-color: white;
+    color: navy;
+    padding: 20px;
+    border-radius: 10px;
+    border: white;
+    width: 43%;
+    margin-top: 20vh;
+    /* max-width: 500px; */
+    text-align: left;
+    box-shadow: inset 0px 0px 100px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 0px 250px rgba(0, 255,255, 1);
+  }
+  
+  .dialog h1 {
+    margin-top: 0;
+  }
+
+  
+  ul {
+    list-style-type: none;
+    padding: 0;
+  }
+  
+  li {
+    margin: 1vh;
+    width: 100%;
+    font-size: 1.5rem;
+  }
+  
+  button {  
+    margin-left: 2vh;
+    background-color: #FF0000;
+    color: #FFFFFF;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .permission-text{
+    color:#FF0000;
+    width: 25%;
+  }
+
+  @media screen and (max-width:600px) {
+    .dialog {
+     width: 100%;
+    }
+  }

@@ -1,0 +1,156 @@
+/* docs.css */
+body{
+    background-color: black;
+    color: white;
+    font-size: 1.5rem;
+}
+/* Primary Heading */
+.primary-heading {
+    text-align: center;
+    padding-top: 5rem;
+    transition: padding-top 3s ease;
+    /* outline: 2px solid blue; */
+  }
+  
+  .primary-heading-onscroll, .primary-heading-onscroll h1{
+    transition: 3s ease;
+    position: fixed;
+    font-size: 2rem;
+    left: 1rem;
+    color: orange;
+    width: 20%;
+  }
+.display-none-onscroll{
+  display: none;
+}
+  .primary-heading-text {
+    font-size: 2.5rem;
+    color: white;
+    transition: color 0.3s ease;
+  }
+  
+  .primary-heading-text.change {
+    color: orange;
+  }
+  
+  .primary-heading.change {
+    padding-top: 1.5rem;
+  }
+  
+  /* Buttons */
+  .register-button {
+    position: fixed;
+    margin-top: 3rem;
+    background-color: #2196F3;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 25%;
+  }
+  
+  .register-button:hover {
+    background-color: #1976D2;
+  }
+  
+  .login-button {
+    position: fixed;
+    background-color: #FF5722;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 25%;
+  }
+  
+  .login-button:hover {
+    background-color: #E64A19;
+  }
+  
+  /* Main Text */
+  .main-text {
+    margin-top: 50px;
+  }
+  
+  .p-body-l {
+    line-height: 1.5;
+    font-size: 1.2rem;
+  }
+  
+  .p-body-base {
+    margin-top: 20px;
+    line-height: 1.5;
+    font-size: 1.2rem;
+    color: orange;
+  }
+  
+  /* Scroll Change */
+  .primary-heading-text.change {
+    font-size: 24px;
+  }
+  
+  .p-body-l.change {
+    font-size: 14px;
+    font-weight: bold;
+  }
+  
+  .p-body-base.change {
+    font-size: 14px;
+    margin-top: 10px;
+  }
+  
+  .position-of-buttons.change{
+    position: relative;
+  }
+  .documentation-button{
+    border-radius: .5rem;
+    margin: 1vh;
+    background-color: transparent;
+    border: 2px solid red;
+    color: red;
+    padding: .5rem;
+    font-size: 1.5rem;
+  }
+  .documentation-button:hover{
+    background-color: red;
+    color: white;
+  }
+
+  @media screen and (max-width: 950px) {
+    .primary-heading-onscroll, .primary-heading-onscroll h1{
+      transition: 1s;
+      position: relative;
+      font-size: 3rem;
+      left: 0rem;
+      color: orange;
+    }
+    #my-lead{
+      display: none;
+    }
+  
+  }
+
+
+  .blue-comments{
+    display: flex;
+    color: blue;
+    align-self: center;
+    justify-content: center;
+    text-align: center;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-style: italic;
+  }
+
+  .orange{
+    color: orange;
+  } 
+  .blue{
+    color: white;
+  }
+  .text-shadow{
+    text-shadow: 0px 1px 10px white;
+  }

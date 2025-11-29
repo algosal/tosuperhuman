@@ -1,0 +1,105 @@
+
+.problem-dialog{
+    width: 90%;
+    height: 80%;
+    color: blue;
+    background-color: black;
+    box-shadow: 0 0 20px red;
+    border-radius: 1rem;
+    flex-direction: column;
+    justify-content: space-around;
+}
+
+
+.problem-dialog-text{
+    height: 50%;
+    width: 100%;
+    padding: 1vh;
+    border-radius: .5rem;
+    box-shadow: 0 0 10px white;
+}
+.problem-button{
+    height: 2.5rem;
+    border-radius: 1vh;
+    font-weight: bold;
+    border: none;
+    margin: 1vh;
+}
+.problem-button:active{
+    border: 1px solid;
+}
+#form-heading{
+    color: white;
+    font-size: 2.5rem;
+}
+#problem-form input{
+    margin-top: 2rem;
+    border-radius: .5rem;
+    height: 2.5rem;
+    text-align: center;
+}
+#solutions{
+    color: blue;
+    text-decoration: underline;
+}
+#solutions:hover{
+    color: white;
+}
+
+@media screen and (max-width: 750px){
+.problem-dialog{
+height: auto;
+}
+.problem-dialog-text{
+    height: 20vh;
+}
+
+
+
+.problem-button{
+    width: 80%;
+} 
+#form-heading{
+ margin: 1vh;
+  width: 100%;
+}
+#manifestor-input {
+    width: 98%;
+    margin-top: 2vh;
+}
+#problem-form input{
+width: 100%;
+margin-top: 1vh;
+}
+
+}
+
+
+
+@media screen and (max-width: 750px){
+    .problem-dialog{
+    height: auto;
+    }
+    .problem-dialog-text{
+        height: 20vh;
+    }
+    
+    
+    
+    .problem-button{
+        width: 80%;
+    } 
+    #form-heading{
+     margin: 1vh;
+      width: 100%;
+    }
+    #manifestor-input {
+        width: 98%;
+        margin-top: 2vh;
+    }
+    #problem-form input{
+    width: 100%;
+    margin-top: 1vh;
+    }
+    
+    }

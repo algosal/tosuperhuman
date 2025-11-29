@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration Page</title>
+  <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../../wait/wait.css">
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Register To Super Human</h1>
+    <form id="registrationForm" method="POST" action="#">
+      <div class="column">
+        <div class="form-group">
+          <label for="firstName">First Name:</label>
+          <input type="text" id="firstName" name="firstName" placeholder="Enter your first name" required>
+        </div>
+        <div class="form-group">
+          <label for="lastName">Last Name:</label>
+          <input type="text" id="lastName" name="lastName" placeholder="Enter your last name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email:</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email" required>
+        </div>
+        <div class="form-group">
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            <small class="form-help">Password must be at least 8 characters long and include at least one uppercase letter, one lowercase letter, and one digit</small>
+          </div>
+      </div>
+
+      <div class="column">
+      
+          
+        <div class="form-group">
+          <label for="gender">Gender:</label>
+          <select id="gender" name="gender" required>
+            <option value="">Select your gender</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="favoriteColor">Favorite Color:</label>
+          <input type="color" id="favoriteColor" name="favoriteColor" required>
+        </div>
+        <div class="form-group">
+          <label for="phoneNumber">Phone Number:</label>
+          <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="Enter your phone number" required>
+        </div>
+        <div class="form-group">
+            <label for="dateOfBirth">Date of Birth:</label>
+            <input type="date" id="dateOfBirth" name="dateOfBirth" required>
+          </div>
+      </div>
+         
+    <button id="register-btn" type="submit">Register</button>
+    </form>
+    
+    <div id="registration-div" class="registration-div">
+      <label for="confirm-checkbox">
+        <p class="registration-p">
+          <input type="checkbox" id="confirm-checkbox" onchange="toggleRegisterButton()" />
+          <span id="acceptance-text">I confirm that all the information provided is accurate and I agree to the <a href="../../terms/index.html" target="_blank" class="terms-and-conditions-link">ToSuperHuman terms and conditions</a>.</span>
+        </p>
+      </label>
+    </div>
+    
+
+  <dialog id="wait-circle" class="wait-circle">
+  <script src="../../wait/wait.js"></script>
+  <script src="./script.js"></script>
+
+</body>
+
+</html>

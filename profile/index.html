@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Manifestor</title>
+  <link rel="stylesheet" href="./profile.css">
+  <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="./switch.css">
+</head>
+<body>
+  <h1>Manifestor Profile</h1>
+<form id="profileForm" onsubmit="postForm(event)">
+
+  <div class="profile-visibility">Public</div>
+  <div class="switch">
+    <input type="checkbox" id="switch-toggle" />
+    <label for="switch-toggle" class="switch-label">
+      <span class="switch-inner"></span>
+      <span class="switch-switch"></span>
+    </label>
+  </div>
+
+    <div class="form-group">
+        <div class="input-container screenname">
+            <label for="screenname">Screen Name:</label>
+            <input type="text" id="screenname" required readonly>
+            <button type="button" class="edit-button" onclick="enableEditing('screenname')">
+                <i class="fa fa-pencil" aria-hidden="true"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="form-group email">
+        <div class="input-container">
+            <label for="location">Email:</label>
+            <input type="text" id="email" readonly>
+        </div>
+    </div>
+    
+
+    <div class="form-group">
+        <div class="input-container profile-picture">
+            <label for="profilePicture"></label>
+            <input type="file" id="profilePicture" class="file-input">
+            <label for="profilePicture" class="file-input-label">Choose a Profile Picture</label>
+        </div>
+    </div>
+    <p id="file-name"></p>
+
+    <div id="imagePreview">
+        <input type="color" id="colorInput">
+    </div>
+
+
+    <div class="form-group">
+        <div class="input-container aboutme">
+            <label for="aboutme">About Me:</label>
+            <textarea id="aboutme" required readonly></textarea>
+            <button type="button" class="edit-button" onclick="enableEditing('aboutme')">
+                <i class="fa fa-pencil" aria-hidden="true"></i>
+            </button>
+        </div>
+    </div>
+
+
+
+    <div class="form-group">
+        <div class="input-container location">
+            <label for="location">Location:</label>
+            <input type="text" id="location" required readonly>
+            <button type="button" class="edit-button" onclick="enableEditing('location')">
+                <i class="fa fa-pencil" aria-hidden="true"></i>
+            </button>
+        </div>
+    </div>
+
+ 
+    <div class="form-group">
+        <div class="input-container website">
+            <label for="website">Website:</label>
+    <input type="text" id="website" readonly>
+            <button type="button" class="edit-button" onclick="enableEditing('website')">
+                <i class="fa fa-pencil" aria-hidden="true"></i>
+            </button>
+        </div>
+    </div>
+
+
+    <div class="form-group">
+        <div class="input-container membership">
+            <label for="membership">Membership Since:</label>
+    <input type="text" id="membership" readonly>
+        </div>
+    </div>  
+
+
+    <div class="form-group">
+        <div class="input-container credits-left">
+            <label for="credits">Available Credits:</label>
+            <span class="credit-span" id="credit-span"></span>
+    <!-- <input type="text" id="credits-left" readonly> -->
+     
+        </div>
+    </div>
+
+    <div class="form-group">
+        <div class="input-container expiration">
+            <label for="expiration">Expiration Date: <span id="expiration-date"></span></label>
+        </div>
+    </div>
+
+    <button type="submit" class="submit">Submit</button>
+  </form>
+
+
+
+
+<script src="./display_image.js"></script>
+<script src="./color_change.js"></script>
+<script src="./switch.js"></script>
+
+
+  <script>
+let i_url = "";
+
+    // Function to enable editing for a specific field
+function enableEditing(fieldId) {
+  const field = document.getElementById(fieldId);
+  field.readOnly = false;
+  field.focus();
+  field.addEventListener('blur',()=>{field.readOnly=true;})
+}
+
+// Load initial values when the page loads
+window.addEventListener('DOMContentLoaded', loadInitialValues);
+function loadInitialValues(){
+
+axios.put("https://d86i6v9k6d.execute-api.us-east-1.amazonaws.com/v1/userprofile",{"email":sessionStorage.getItem('owner')})
+.then(data=>{
+    let profile = JSON.parse(data.data.body);
+    // console.log(data.data.body)
+    i_url=profile.picture_url;
+  // Get form values
+document.getElementById('screenname').value = profile['screen-name'];
+let image_from_lambda = document.getElementById('imagePreview')
+image_from_lambda.style.background =  `url('${profile.picture_url}')`;
+image_from_lambda.style.boxShadow = `inset 10px 50px 100px ${profile.favoriteColor}`;
+image_from_lambda.style.backgroundPosition = "center"; // Adjust the background position
+image_from_lambda.style.backgroundRepeat = 'false';
+image_from_lambda.style.backgroundSize = 'cover';
+
+document.getElementById('aboutme').value = profile.aboutme;
+document.getElementById('location').value = profile.location;
+document.getElementById('website').value = profile.website;
+document.getElementById('colorInput').value = profile.favoriteColor;
+document.getElementById('email').value = sessionStorage.getItem('owner');
+document.getElementById('membership').value = profile.membership_date; 
+document.getElementById('expiration-date').innerText = profile.membership_expiry_date;
+document.getElementById('credit-span').innerText = profile.credits;
+if(profile['profile-visibility'] == 'public')
+{
+document.getElementById('switch-toggle').checked=1;
+}else{
+document.getElementById('switch-toggle').checked = 0;
+}
+
+})
+}
+  </script>
+  <script>
+    let fileInput = document.getElementById('profilePicture');
+const fileNameDisplay = document.getElementById('file-name');
+
+fileInput.addEventListener('change', () => {
+  const file = fileInput.files[0];
+  if (file) {
+    fileNameDisplay.textContent = `File Selected: ${file.name}`;
+  } else {
+    fileNameDisplay.textContent = '';
+  }
+});
+
+  </script>
+  <script>
+    function validateForm(event) {
+        console.log(event)
+      event.preventDefault();
+      
+      // Get form inputs
+      var screenname = document.getElementById('screenname').value;
+      var aboutme = document.getElementById('aboutme').value;
+      var location = document.getElementById('location').value;
+      
+      // Validate inputs
+      if (!screenname) {
+        showError('Screen Name', 'Username is required');
+        return;
+      }
+      
+      if (aboutme.length < 10) {
+        showError('About Me', 'Bio should be at least 10 characters long');
+        return;
+      }
+      
+      if (!location) {
+        showError('location', 'Location is required');
+        return;
+      }
+      
+      // If all inputs are valid, submit the form
+      postForm(event);
+    //   document.getElementById('profileForm').submit();
+    }
+    
+    function showError(field, message) {
+      var errorElement = document.createElement('p');
+      errorElement.className = 'error';
+      errorElement.innerHTML = message;
+      
+      var inputElement = document.getElementById(field);
+    //   inputElement.parentNode.insertBefore(errorElement, inputElement.nextSibling);
+    alert(field);    
+    }
+  </script>
+
+
+
+
+
+
+<script>
+  async  function postForm(event) {
+  event.preventDefault();
+
+  // Get form values
+  const screenname = document.getElementById('screenname').value;
+  const profilePicture = document.getElementById('profilePicture').files[0];
+  const aboutme = document.getElementById('aboutme').value;
+  const location = document.getElementById('location').value;
+  const website = document.getElementById('website').value;
+  let favoriteColor = document.getElementById('colorInput').value;
+  let email = sessionStorage.getItem('owner');
+
+//   const socialMedia = document.getElementById('socialMedia').value;
+//   const interests = document.getElementById('interests').value;
+//   const skills = document.getElementById('skills').value;
+//   const education = document.getElementById('education').value;
+//   const workExperience = document.getElementById('workExperience').value;
+  let formData;
+
+
+  formData = {
+    'uuid':sessionStorage.getItem('userid'),
+    'screen-name': screenname,
+    'picture-data': "",
+    'picture-name':"", 
+    'aboutme': aboutme,
+    'location': location,
+    'website': website,
+    'favoriteColor': favoriteColor,
+    'email': email,
+    'profile-visibility':profile_visibility,
+    'updater':sessionStorage.getItem('owner')
+  };
+//   const picture = await readFileAsBase64(profilePicture);
+//   console.log(picture)
+
+
+
+
+// let base64Data = await readFileAsBase64(profilePicture);
+
+
+// Read the profile picture as base64 and append it to the FormData object
+if (profilePicture) {
+    const reader = new FileReader();
+    // console.log(profilePicture.name);
+    // console.log(profilePicture)
+    reader.onload = function (event) {
+        const pictureData = reader.result.split(',')[1];
+
+        formData = {
+    'uuid':sessionStorage.getItem('userid'),
+    'screen-name': screenname,
+    'picture-data': pictureData,
+    'picture-name':profilePicture.name, 
+    'picture-url':"",
+    'aboutme': aboutme,
+    'location': location,
+    'website': website,
+    'favoriteColor': favoriteColor,
+    'email': email,
+    'profile-visibility':profile_visibility,
+    'updater':sessionStorage.getItem('owner')
+  };
+
+      // console.log(formData); // Display form data with base64 profile picture in the console
+    let url = "https://d86i6v9k6d.execute-api.us-east-1.amazonaws.com/v1/userprofile";
+        axios.post(url,formData).then(data=>{
+          // console.log(data);
+          alert("Updated");
+        });
+      // Call the AWS Lambda function and handle the response
+      // ...
+    };
+
+    reader.onerror = function (error) {
+      console.error('Error reading profile picture:', error);
+      // Handle the error
+    };
+
+    reader.readAsDataURL(profilePicture);
+  } else {
+   //console.log(formData); // Display form data without profile picture in the console
+    formData['picture-url'] = i_url;
+    let url = "https://d86i6v9k6d.execute-api.us-east-1.amazonaws.com/v1/userprofile";
+        axios.post(url,formData).then(data=>{console.log(data);alert("All Recorded")});
+      // Call the AWS Lambda function and handle the response
+      // ...
+
+  }
+
+
+
+  }
+
+</script>
+</body>
+</html>

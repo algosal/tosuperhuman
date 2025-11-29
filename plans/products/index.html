@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+       <script src="https://sandbox.web.squarecdn.com/v1/square.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  <script src="https://sandbox.web.squarecdn.com/v1/square.js"></script>
+     
+
+    <link rel="stylesheet" href="products.css">
+      <link rel="stylesheet" href="./nonce.css">
+
+
+
+    <title>Product Cards</title>
+</head>
+
+<body>
+    <h1 class="display-4">Conscious Store</h1>
+    <div class="container">
+        <div class="row product-container">
+
+            <div class="col-lg-3 mb-4">
+                <div class="card product-card">
+                    <img class="card-img-top" src="./assets/credits.png" alt="Credits">
+                    <div class="card-body">
+                        <h5 class="card-title">To Supper Human Credits</h5>
+                        <p class="card-text">1 Credit for 1 Report</p>
+                    </div>
+
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item" id="credits-output">Price: $7.99</li>
+                        <li class="list-group-item">
+                            <input type="number" id="credits" name="credits" min="0" max="10"
+                                placeholder="Enter number of credits" required>
+                        </li>
+                        <li class="list-group-item">Rating: 5/5</li>
+                    </ul>
+                    <a href="#" id="visions-button" class="btn btn-primary">Buy Now</a>
+                </div>
+            </div>
+
+
+            <div class="col-lg-3 mb-4">
+                <div class="card product-card">
+                    <img class="card-img-top" src="./assets/membership.png" alt="Product 1">
+                    <div class="card-body">
+                        <h5 class="card-title">Membership Per Month</h5>
+                        <p class="card-text">Enable Subconscious Button. 3 Reports Included</p>
+                    </div>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">Price: $16.99</li>
+                        <li class="list-group-item">In Stock: Yes</li>
+                        <li class="list-group-item">Rating: 4.7/5</li>
+                    </ul>
+                    <a href="#" id="manifestor-30-button" class="btn btn-primary">Buy Manifestor Now</a>
+                </div>
+            </div>
+
+
+            <div class="col-lg-3 mb-4">
+                <div class="card product-card">
+                    <img class="card-img-top" src="./assets/analysis.png" alt="Product 1">
+                    <div class="card-body">
+                        <h5 class="card-title">Problem Analysis Regression</h5>
+                        <p class="card-text">1 hour Zoom Meeting. Understading the Problem.</p>
+                    </div>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">Price: $799.99</li>
+                        <li class="list-group-item">In Stock: Yes</li>
+                        <li class="list-group-item">Rating: 5/5</li>
+                    </ul>
+                    <a href="#" id="problem-dialog-open" class="btn btn-primary">Buy Now</a>
+                </div>
+            </div>
+
+
+            <div class="col-lg-3 mb-4">
+                <div class="card product-card">
+                    <img class="card-img-top" src="./assets/yearly.png" alt="Product 1">
+                    <div class="card-body">
+                        <h5 class="card-title">Discounted Yearly Membership</h5>
+                        <p class="card-text">Discounted Monthly price for Yearly Memberships</p>
+                    </div>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">Price: $186.89</li>
+                        <li class="list-group-item">In Stock: Yes</li>
+                        <li class="list-group-item">Rating: 5/5</li>
+                    </ul>
+                    <a href="#" id="manifestor-365-button" class="btn btn-primary">Buy Now</a>
+                </div>
+            </div>
+
+   
+
+
+            <dialog id="problem-for-analysis" class="problem-dialog">
+                <h1>Describe The Situation</h1>
+                <textarea type="text" id="problem-dialog-input" class="problem-dialog-text" placeholder="Please describe the problem clearly so that we can analyze and discuss it with you during the Zoom meeting.
+                If your issue relates to vision, please ensure you have a report on your desktop that you can email to us.
+                Also, feel free to include any additional questions you may have.
+                Our masters provide methods of natural healing, Sedona Method sessions, mental cues, grounding techniques, visualization techniques, and other solutions related to vision manifestation, including natural language processing.
+                We will get back to you within 72 hours of your reservation."></textarea>
+                <form id="problem-form" action="#">
+                    <input type="text" placeholder="Your name" id="name-input" required>
+                    <input type="text" placeholder="Active phone number" id="phone-input" required>
+                    <input type="email" placeholder="Active email address" id="email-input" required>
+                    <input type="phone" placeholder="Preferred time to call" id="time-input" required>
+                    <input type="text" placeholder="Preferred manifestor" id="manifestor-input" required>
+                    <button id="reserve-button" class="problem-button" type="submit">Reserve</button>
+                </form>
+            </dialog>
+            
+
+            <!-- <button id="open-dialog-btn">Open Dialog</button> -->
+
+            <dialog id="payment" class="payment">
+              <h1>Product Details</h1>
+              <h2>Product: <span id="total-heading"></span></h2>
+              <div id="total-div-auth-code" class="total-div">$<span id="total-div"></span></div>
+              
+             <div id="payment-form">
+              <div class="sales-heading">
+                  </div>
+                  <dialog id="wait-circle" class="wait-circle"></dialog>
+          <div class="card-container-div">
+          <div id="payment-status-container"></div>
+          <div id="card-container"></div>
+          <button id="card-button" type="button">Buy Credits</button>
+          </div>
+            </div>
+              
+              <button id="close-payment-dialog-btn">Close</button>
+            </dialog>
+            
+
+        </div>
+    </div>
+    <!--</div>-->
+    <!--</div>-->
+
+    <button  onclick="afterNonceFromSqaure('cnon:card-nonce-ok');">prod</button>
+    <script>
+        const payment = document.getElementById('payment');
+        const total_div = document.getElementById('total-div');
+        
+        //shows the modal for problem
+        const problem_dialog_open = document.getElementById('problem-dialog-open');
+        const problem_for_analysis = document.getElementById('problem-for-analysis');
+        problem_dialog_open.addEventListener('click', () => { problem_for_analysis.showModal(); });
+
+
+   </script>
+
+<script src="./variables.js"></script>
+<script src="./credit_script.js"></script>
+<script src="./AI.js"></script>
+<script src="./products.js"></script>
+<script src="./product_builder.js"></script>
+<script src="../service/tokens.js"></script>
+
+<script>
+        const creditsInput = document.getElementById('credits');
+        const creditsOutput = document.getElementById('credits-output');
+
+        creditsInput.addEventListener('blur', function () {
+            if (creditsInput.value < 1) {
+                creditsInput.value = 1;
+                alert("Credit value must be atleast 1");
+                creditsOutput.textContent = "Price: $" + 7.99;
+            } else {
+                const price_value = "Price: $" + Math.abs(((7.99 * (creditsInput.value)).toFixed(2)));
+                creditsOutput.textContent = price_value;
+            }
+        });
+
+
+</script>
+
+
+  <script type="module">
+        const payments = Square.payments('sandbox-sq0idb-Z7BbOKxUwJPD_WkWUfoiDQ', 'LP1W66XNB3MWG');
+   
+    let card = await payments.card();
+    await card.attach('#card-container');
+    
+    const myDialog = document.getElementById("wait-circle");
+    const cardButton = document.getElementById('card-button');
+    cardButton.addEventListener('click', async () => {
+    const statusContainer = document.getElementById('payment-status-container');
+    const totalDivAuthCode = document.getElementById('total-div-auth-code');
+
+
+      try {
+          myDialog.showModal();
+        const result = await card.tokenize();
+        if (result.status === 'OK') {
+          console.log(`Payment token is ${result.token}`);
+            myDialog.close();
+          totalDivAuthCode.innerText = "Your Authorization: "; + result.token;
+          ////add lambda code here
+          afterNonceFromSqaure(result.token)
+          statusContainer.innerHTML = "Payment Successful";
+        } else {
+          let errorMessage = `Tokenization failed with status: ${result.status}`;
+          if (result.errors) {
+            errorMessage += ` and errors: ${JSON.stringify(
+              result.errors
+            )}`;
+              myDialog.close();
+          }
+
+          throw new Error(errorMessage);
+        }
+      } catch (e) {
+        console.error(e);
+        statusContainer.innerHTML = "Payment Failed";
+      }
+    });
+
+</script>
+
+</body>
+</html>
